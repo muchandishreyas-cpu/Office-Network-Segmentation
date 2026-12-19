@@ -1,0 +1,26 @@
+enable
+configure terminal
+hostname SW2
+vlan 10
+name HR
+exit
+vlan 20
+name Finance
+exit
+interface fa0/1
+switchport mode access
+switchport access vlan 10
+exit
+interface fa0/2
+switchport mode access
+switchport access vlan 20
+exit
+interface fa0/3
+switchport mode access
+switchport access vlan 20
+exit
+interface g0/1
+switchport mode trunk
+switchport trunk allowed vlan 10,20
+exit
+end
